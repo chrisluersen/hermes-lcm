@@ -26,3 +26,8 @@ provides_hooks:
   - post_llm_call
   - subagent_start
   - subagent_stop
+# `post_llm_call` IS live: __init__.register() appends it to the plugin manager's own hook
+# table (`_mgr._hooks`, hermes_cli/plugins.py) rather than via ctx.register_hook, so it is
+# dispatched once per completed turn — turn_finalizer fires post_llm_call through that same
+# table. Declared here so `plugin inspect` matches the code; the earlier note that it was
+# "never registered" was measuring the wrong table (W2.3).
